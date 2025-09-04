@@ -1,25 +1,24 @@
-import { createRouter, createWebHashHistory } from "vue-router";
-import HomeView from "../views/HomeView.vue";
+import { createRouter, createWebHistory } from "vue-router";
+import HomeView from "@/views/HomeView.vue";
+import AboutView from "@/views/AboutView.vue";
+import EmployeeView from "@/views/EmployeeView.vue";
+import EmployeeForm from "@/views/EmployeeForm.vue";
 
 const routes = [
+  { path: "/", name: "home", component: HomeView },
+  { path: "/about", name: "about", component: AboutView },
+  { path: "/employees", name: "employees", component: EmployeeView },
+  { path: "/employees/new", name: "employee-new", component: EmployeeForm },
   {
-    path: "/",
-    name: "home",
-    component: HomeView,
-  },
-  {
-    path: "/about",
-    name: "about",
-    // route level code-splitting
-    // this generates a separate chunk (about.[hash].js) for this route
-    // which is lazy-loaded when the route is visited.
-    component: () =>
-      import(/* webpackChunkName: "about" */ "../views/AboutView.vue"),
+    path: "/employees/:id/edit",
+    name: "employee-edit",
+    component: EmployeeForm,
+    props: true,
   },
 ];
 
 const router = createRouter({
-  history: createWebHashHistory(),
+  history: createWebHistory(process.env.BASE_URL),
   routes,
 });
 
